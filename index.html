@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kavya — Model, Bangalore</title>
+<meta name="description" content="Kavya, model based in Bangalore. Available for advertising and commercial work. Portfolio, digitals, measurements and comp card.">
+<meta name="theme-color" content="#ffffff">
+
+<!-- Link preview on WhatsApp / Instagram DMs. og:image must be a full URL. -->
+<meta property="og:title" content="Kavya — Model, Bangalore">
+<meta property="og:description" content="Advertising and commercial model. Portfolio and comp card.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://randomrandomness441.github.io/portfolio-kavya/images/hero.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#111; --muted:#6f6f6f; --line:#e8e8e8; --bg:#fff;
+    --serif:"Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
+    --sans:Jost, "Helvetica Neue", Arial, sans-serif;
+    --pad:20px; --header:56px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font:300 16px/1.65 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  .label{font-size:11px;font-weight:400;letter-spacing:.22em;text-transform:uppercase}
+
+  /* Header */
+  header{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;
+    height:calc(var(--header) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--pad) 0;
+    color:#fff;transition:background .3s,color .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.solid{background:rgba(255,255,255,.96);color:var(--ink);border-color:var(--line)}
+  header .brand{font:400 17px var(--serif);letter-spacing:.2em;text-transform:uppercase}
+  header nav{display:flex;gap:18px}
+  header a{padding:12px 0}
+  header nav .wide{display:none}
+
+  /* Hero */
+  .hero{position:relative;height:100vh;height:100svh;min-height:480px;overflow:hidden;background:#8d857d}
+  .hero img{width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(rgba(0,0,0,.28),transparent 22%,transparent 55%,rgba(0,0,0,.55))}
+  .hero-text{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:calc(36px + env(safe-area-inset-bottom));color:#fff;text-align:center}
+  .hero h1{font:400 clamp(58px,19vw,190px)/1 var(--serif);letter-spacing:.08em;margin-right:-.08em;text-transform:uppercase}
+  .hero p{margin-top:12px}
+
+  /* Stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 8px;padding:34px var(--pad);border-bottom:1px solid var(--line);text-align:center}
+  .stats dt{color:var(--muted);font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+  .stats dd{margin-top:4px;font-size:14px;font-weight:400;line-height:1.4}
+  .stats small{display:block;color:var(--muted);font-size:11px;font-weight:300}
+
+  section{scroll-margin-top:var(--header)}
+
+  /* Portfolio */
+  .filters{position:sticky;top:calc(var(--header) + env(safe-area-inset-top));z-index:5;background:var(--bg);
+    display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:0 0 auto;padding:18px 7px;letter-spacing:.14em;color:var(--muted)}
+  .filters button span{display:inline-block;padding-bottom:3px;border-bottom:1px solid transparent}
+  .filters button[aria-pressed="true"]{color:var(--ink)}
+  .filters button[aria-pressed="true"] span{border-color:var(--ink)}
+  .filter-inner{display:flex;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:0 6px;min-height:50vh;align-content:start}
+  .shot{display:block;width:100%;aspect-ratio:3/4;overflow:hidden;background:#f3f1ef}
+  .shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .4s}
+  .shot[hidden]{display:none}
+
+  /* About + contact */
+  .block{padding:96px var(--pad);max-width:640px;margin:0 auto;text-align:center}
+  .block h2{color:var(--muted);margin-bottom:28px}
+  .about p{font:400 clamp(20px,5.2vw,27px)/1.55 var(--serif)}
+  .contact{border-top:1px solid var(--line)}
+  .links{list-style:none}
+  .links a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;border-bottom:1px solid var(--line);text-align:left}
+  .links li:first-child a{border-top:1px solid var(--line)}
+  .links .value{font-size:15px;overflow-wrap:anywhere;text-align:right;min-width:0}
+  .compcard{display:block;width:100%;margin-top:36px;padding:20px;background:var(--ink);color:#fff;border:1px solid var(--ink)}
+  .compcard[aria-busy="true"]{opacity:.6;cursor:progress}
+  .note{margin-top:12px;font-size:13px;color:var(--muted);min-height:1.65em}
+  footer{padding:32px var(--pad) calc(32px + env(safe-area-inset-bottom));text-align:center;color:var(--muted)}
+
+  /* Lightbox */
+  dialog{width:100%;height:100%;max-width:100%;max-height:100%;border:0;padding:0;background:#fff;color:var(--ink)}
+  dialog[open]{display:grid;grid-template-rows:auto 1fr auto}
+  dialog::backdrop{background:#fff}
+  .lb-top{display:flex;justify-content:space-between;align-items:center;padding:env(safe-area-inset-top) 8px 0 var(--pad)}
+  .lb-top button,.lb-nav button{min-width:64px;min-height:52px;padding:0 12px}
+  .lb-stage{min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom}
+  .lb-stage img{width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+  .lb-nav{display:flex;justify-content:space-between;align-items:center;padding:0 8px env(safe-area-inset-bottom)}
+  .lb-nav span{color:var(--muted)}
+  body.locked{overflow:hidden}
+
+  @media (min-width:700px){
+    :root{--pad:40px;--header:68px}
+    header nav{gap:32px}
+    header nav .wide{display:inline}
+    .grid{grid-template-columns:repeat(3,1fr);gap:24px;padding:0 var(--pad)}
+    .filters button{padding:28px 20px;letter-spacing:.22em}
+    .block{padding:150px var(--pad)}
+  }
+  @media (min-width:1000px){
+    .stats{grid-template-columns:repeat(8,1fr);padding:44px var(--pad)}
+    .grid{max-width:1360px;margin:0 auto}
+  }
+  @media (hover:hover){
+    .shot:hover img{transform:scale(1.025)}
+    .compcard:hover{background:#fff;color:var(--ink)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <a class="brand" href="#top">Kavya</a>
+  <nav class="label">
+    <a href="#portfolio">Portfolio</a>
+    <a class="wide" href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <img id="heroImg" alt="Kavya, model based in Bangalore" fetchpriority="high">
+    <div class="hero-text">
+      <h1>Kavya</h1>
+      <p class="label">Model &middot; Bangalore</p>
+    </div>
+  </div>
+
+  <dl class="stats" id="stats" aria-label="Measurements"></dl>
+
+  <section id="portfolio" aria-label="Portfolio">
+    <div class="filters label" role="group" aria-label="Filter photos"><div class="filter-inner" id="filters"></div></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="about" class="block about">
+    <h2 class="label">About</h2>
+    <!-- REPLACE with your own words. Keep it to 2–3 sentences. -->
+    <p>I’m Kavya, a model based in Bangalore, looking for advertising and commercial work across beauty, lifestyle, fashion and ethnic wear. I’m comfortable in front of both stills and video cameras, and happy to travel for shoots.</p>
+  </section>
+
+  <section id="contact" class="block contact">
+    <h2 class="label">Bookings</h2>
+    <ul class="links" id="links"></ul>
+    <button class="compcard label" id="compcard" type="button">Download comp card (PDF)</button>
+    <p class="note" id="note" role="status"></p>
+  </section>
+</main>
+
+<footer class="label">&copy; <span id="year"></span> Kavya</footer>
+
+<dialog id="lightbox" aria-label="Photo viewer">
+  <div class="lb-top label"><span id="lbCat"></span><button type="button" class="label" id="lbClose">Close</button></div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+  <div class="lb-nav label">
+    <button type="button" id="lbPrev" aria-label="Previous photo">&larr;</button>
+    <span id="lbCount" aria-live="polite"></span>
+    <button type="button" id="lbNext" aria-label="Next photo">&rarr;</button>
+  </div>
+</dialog>
+
+<script>
+/* ============================================================
+   EDIT EVERYTHING HERE
+   ============================================================ */
+const CONFIG = {
+  name: "Kavya",
+
+  // SAMPLE VALUES: replace with real, freshly taken measurements.
+  // Format: [label, main value, optional second line]
+  stats: [
+    ["Height", "5′7″", "170 cm"],
+    ["Bust",   "33″",  "84 cm"],
+    ["Waist",  "25″",  "64 cm"],
+    ["Hips",   "36″",  "91 cm"],
+    ["Shoe",   "UK 5", "EU 38"],
+    ["Hair",   "Black"],
+    ["Eyes",   "Brown"],
+    ["City",   "Bangalore"]
+  ],
+
+  email:     "kavya@example.com",   // REPLACE
+  whatsapp:  "910000000000",        // REPLACE: 91 + 10-digit number, digits only
+  instagram: "your.handle",         // REPLACE: without the @
+  whatsappMessage: "Hi Kavya, I saw your portfolio and would like to check your availability.",
+
+  // Leave "" to have the comp card built automatically from the photos and stats here.
+  // If you design your own, upload it and put its path, e.g. "kavya-comp-card.pdf".
+  compCardFile: "",
+
+  // "focus" controls cropping: "50% 20%" keeps the area near the top in view.
+  hero: { src: "images/hero.jpg", focus: "50% 25%" },
+
+  // Order here = order on the page. cat: commercial | ethnic | western | digitals
+  photos: [
+    { src: "images/commercial-1.jpg", cat: "commercial" },
+    { src: "images/ethnic-1.jpg",     cat: "ethnic" },
+    { src: "images/western-1.jpg",    cat: "western" },
+    { src: "images/commercial-2.jpg", cat: "commercial" },
+    { src: "images/western-2.jpg",    cat: "western" },
+    { src: "images/ethnic-2.jpg",     cat: "ethnic" },
+    { src: "images/commercial-3.jpg", cat: "commercial" },
+    { src: "images/ethnic-3.jpg",     cat: "ethnic" },
+    { src: "images/western-3.jpg",    cat: "western" },
+    { src: "images/digitals-1.jpg",   cat: "digitals" },
+    { src: "images/digitals-2.jpg",   cat: "digitals" },
+    { src: "images/digitals-3.jpg",   cat: "digitals" }
+  ],
+
+  // Comp card: first photo fills the front, the next four go on the back.
+  compCardPhotos: [
+    "images/commercial-1.jpg",
+    "images/ethnic-1.jpg", "images/western-1.jpg",
+    "images/commercial-2.jpg", "images/digitals-1.jpg"
+  ]
+};
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+/* Placeholder shown whenever an image file is missing */
+function placeholder(path, hero) {
+  const tones = { commercial:"#d9d2ca", ethnic:"#cdbfb2", western:"#c6c8c8", digitals:"#dddddb", hero:"#8d857d" };
+  const key = path.split("/").pop().split(/[-.]/)[0];
+  const [w, h] = hero ? [900, 1600] : [900, 1200];
+  const fg = hero ? "#ffffff" : "#5d5751";
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+<rect width="${w}" height="${h}" fill="${tones[key] || "#d6d3cf"}"/>
+<g fill="${fg}" opacity=".22"><circle cx="450" cy="${h*.36}" r="130"/><path d="M180 ${h}C180 ${h*.64} 300 ${h*.5} 450 ${h*.5}S720 ${h*.64} 720 ${h}Z"/></g>
+<text x="450" y="${h*(hero ? .6 : .9)}" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="32" letter-spacing="3" fill="${fg}">${path}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+function setImage(img, path, hero) {
+  img.onerror = () => { img.onerror = null; img.src = placeholder(path, hero); };
+  img.src = path;
+}
+
+/* Hero, stats, contact */
+$("heroImg").style.objectPosition = CONFIG.hero.focus;
+setImage($("heroImg"), CONFIG.hero.src, true);
+
+$("stats").innerHTML = CONFIG.stats.map(([k, v, sub]) =>
+  `<div><dt>${k}</dt><dd>${v}${sub ? `<small>${sub}</small>` : ""}</dd></div>`).join("");
+
+const contacts = [
+  ["Email", CONFIG.email, `mailto:${CONFIG.email}?subject=${encodeURIComponent("Booking enquiry: " + CONFIG.name)}`],
+  ["WhatsApp", "Message me", `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsappMessage)}`],
+  ["Instagram", "@" + CONFIG.instagram, `https://instagram.com/${CONFIG.instagram}`]
+];
+$("links").innerHTML = contacts.map(([k, v, href]) =>
+  `<li><a href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}><span class="label">${k}</span><span class="value">${v} &rarr;</span></a></li>`).join("");
+
+$("year").textContent = new Date().getFullYear();
+
+/* Header turns white once the hero has scrolled past */
+const onScroll = () => $("header").classList.toggle("solid", scrollY > document.querySelector(".hero").offsetHeight - $("header").offsetHeight);
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+onScroll();
+
+/* Grid and filters */
+const shots = CONFIG.photos.map((p, i) => {
+  const n = CONFIG.photos.slice(0, i + 1).filter(x => x.cat === p.cat).length;
+  const el = document.createElement("button");
+  el.type = "button";
+  el.className = "shot";
+  el.dataset.cat = p.cat;
+  const img = new Image();
+  img.alt = `${CONFIG.name}, ${p.cat} photo ${n}`;
+  img.loading = "lazy";
+  img.decoding = "async";
+  setImage(img, p.src);
+  el.append(img);
+  el.onclick = () => openLightbox(el);
+  $("grid").append(el);
+  return el;
+});
+
+const categories = ["all", "commercial", "ethnic", "western", "digitals"];
+categories.forEach(cat => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "label";
+  b.innerHTML = `<span>${cap(cat)}</span>`;
+  b.setAttribute("aria-pressed", cat === "all");
+  b.onclick = () => {
+    [...$("filters").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+    shots.forEach(s => s.hidden = cat !== "all" && s.dataset.cat !== cat);
+    const top = $("portfolio").offsetTop - $("header").offsetHeight;
+    if (scrollY > top) scrollTo({ top });
+  };
+  $("filters").append(b);
+});
+
+/* Lightbox: arrows, keyboard, swipe, and the phone's back button closes it */
+const box = $("lightbox");
+let set = [], index = 0, startX = null, startY = null;
+
+function show(i) {
+  index = (i + set.length) % set.length;
+  const img = set[index].querySelector("img");
+  setImage($("lbImg"), CONFIG.photos[shots.indexOf(set[index])].src);
+  $("lbImg").alt = img.alt;
+  $("lbCat").textContent = cap(set[index].dataset.cat);
+  $("lbCount").textContent = `${index + 1} / ${set.length}`;
+}
+function openLightbox(el) {
+  set = shots.filter(s => !s.hidden);
+  show(set.indexOf(el));
+  box.showModal();
+  document.body.classList.add("locked");
+  history.pushState({ lightbox: true }, "");
+}
+box.addEventListener("close", () => {
+  document.body.classList.remove("locked");
+  if (history.state && history.state.lightbox) history.back();
+});
+addEventListener("popstate", () => { if (box.open) box.close(); });
+$("lbClose").onclick = () => box.close();
+$("lbPrev").onclick = () => show(index - 1);
+$("lbNext").onclick = () => show(index + 1);
+box.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") show(index - 1);
+  if (e.key === "ArrowRight") show(index + 1);
+});
+$("lbStage").addEventListener("touchstart", e => {
+  startX = e.touches.length === 1 ? e.touches[0].clientX : null;
+  startY = e.touches[0].clientY;
+}, { passive: true });
+$("lbStage").addEventListener("touchend", e => {
+  if (startX === null || (window.visualViewport && visualViewport.scale > 1.05)) return;
+  const dx = e.changedTouches[0].clientX - startX, dy = e.changedTouches[0].clientY - startY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+  startX = null;
+}, { passive: true });
+
+/* ------------------------------------------------------------
+   Comp card: two 5.5 × 8.5 in pages drawn on canvas, saved as PDF
+   ------------------------------------------------------------ */
+const W = 1650, H = 2550, M = 90;
+
+const loadImage = path => new Promise((resolve, reject) => {
+  const img = new Image();
+  img.onload = () => resolve(img);
+  img.onerror = () => {
+    const ph = new Image();
+    ph.onload = () => resolve(ph);
+    ph.onerror = reject;
+    ph.src = placeholder(path);
+  };
+  img.src = path;
+});
+
+function cover(ctx, img, x, y, w, h) {
+  const s = Math.max(w / img.width, h / img.height), sw = w / s, sh = h / s;
+  ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) * .25, sw, sh, x, y, w, h);
+}
+function text(ctx, str, x, y, size, { serif = false, color = "#111", spacing = 0, max = W - 2 * M } = {}) {
+  const family = serif ? '"Bodoni Moda", Didot, Georgia, serif' : 'Jost, Helvetica, Arial, sans-serif';
+  const measure = () => {
+    ctx.font = `400 ${size}px ${family}`;
+    return [...str].reduce((t, c) => t + ctx.measureText(c).width + spacing, -spacing);
+  };
+  let width = measure();
+  while (width > max && size > 14) { size -= 2; width = measure(); }
+  ctx.fillStyle = color;
+  let cx = x - width / 2;
+  for (const c of str) { ctx.fillText(c, cx, y); cx += ctx.measureText(c).width + spacing; }
+}
+function newPage() {
+  const canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  return [canvas, ctx];
+}
+const jpeg = canvas => Uint8Array.from(atob(canvas.toDataURL("image/jpeg", .9).split(",")[1]), c => c.charCodeAt(0));
+
+async function buildPages() {
+  if (document.fonts) {
+    await Promise.all([document.fonts.load('400 100px "Bodoni Moda"'), document.fonts.load('400 40px Jost')]).catch(() => {});
+  }
+  const imgs = await Promise.all(CONFIG.compCardPhotos.map(loadImage));
+  const name = CONFIG.name.toUpperCase();
+
+  const [front, f] = newPage();
+  cover(f, imgs[0], M, M, W - 2 * M, 2090);
+  text(f, name, W / 2, 2385, 170, { serif: true, spacing: 24 });
+  text(f, "MODEL · BANGALORE", W / 2, 2465, 34, { color: "#6f6f6f", spacing: 10 });
+
+  const [back, b] = newPage();
+  const gap = 30, cw = (W - 2 * M - gap) / 2, ch = 880;
+  imgs.slice(1, 5).forEach((img, i) => cover(b, img, M + (i % 2) * (cw + gap), M + Math.floor(i / 2) * (ch + gap), cw, ch));
+  const col = (W - 2 * M) / 4;
+  CONFIG.stats.slice(0, 8).forEach(([k, v, sub], i) => {
+    const x = M + col * (i % 4 + .5), y = 1975 + Math.floor(i / 4) * 150;
+    text(b, k.toUpperCase(), x, y, 26, { color: "#6f6f6f", spacing: 6, max: col - 20 });
+    text(b, sub ? `${v} / ${sub}` : v, x, y + 55, 38, { max: col - 20 });
+  });
+  text(b, name, W / 2, 2320, 64, { serif: true, spacing: 14 });
+  text(b, `${CONFIG.email}   ·   +${CONFIG.whatsapp}   ·   @${CONFIG.instagram}`, W / 2, 2400, 32);
+  text(b, location.protocol.startsWith("http") ? location.host + location.pathname.replace(/(index\.html)?\/?$/, "") : "", W / 2, 2455, 28, { color: "#6f6f6f" });
+
+  return [jpeg(front), jpeg(back)];
+}
+
+/* Minimal PDF writer: one full-page JPEG per page */
+function makePdf(pages) {
+  const enc = new TextEncoder(), chunks = [], offsets = [];
+  let length = 0;
+  const push = d => { const u = typeof d === "string" ? enc.encode(d) : d; chunks.push(u); length += u.length; };
+  const object = (id, ...parts) => { offsets[id] = length; push(`${id} 0 obj\n`); parts.forEach(push); push("\nendobj\n"); };
+  const PW = 396, PH = 612;
+
+  push("%PDF-1.4\n");
+  object(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  object(2, `<< /Type /Pages /Count ${pages.length} /Kids [${pages.map((_, i) => `${3 + i * 3} 0 R`).join(" ")}] >>`);
+  pages.forEach((data, i) => {
+    const page = 3 + i * 3, content = page + 1, image = page + 2;
+    const draw = `q ${PW} 0 0 ${PH} 0 0 cm /Im Do Q`;
+    object(page, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /Im ${image} 0 R >> >> /Contents ${content} 0 R >>`);
+    object(content, `<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`);
+    object(image, `<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${data.length} >>\nstream\n`, data, "\nendstream");
+  });
+  const xref = length, count = offsets.length;
+  push(`xref\n0 ${count}\n0000000000 65535 f \n`);
+  for (let i = 1; i < count; i++) push(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
+  push(`trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(chunks, { type: "application/pdf" });
+}
+
+function download(href, filename) {
+  const a = document.createElement("a");
+  a.href = href; a.download = filename;
+  document.body.append(a); a.click(); a.remove();
+}
+
+$("compcard").onclick = async () => {
+  const btn = $("compcard"), filename = `${CONFIG.name.toLowerCase()}-comp-card.pdf`;
+  if (CONFIG.compCardFile) return download(CONFIG.compCardFile, filename);
+  if (btn.getAttribute("aria-busy") === "true") return;
+  btn.setAttribute("aria-busy", "true");
+  $("note").textContent = "Preparing comp card…";
+  try {
+    const url = URL.createObjectURL(makePdf(await buildPages()));
+    download(url, filename);
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    $("note").textContent = "";
+  } catch (err) {
+    console.error(err);
+    $("note").textContent = location.protocol === "file:"
+      ? "The comp card needs a web server. It will work once the site is online."
+      : "Couldn’t create the PDF. Please email for a copy.";
+  }
+  btn.removeAttribute("aria-busy");
+};
+</script>
+</body>
+</html>
