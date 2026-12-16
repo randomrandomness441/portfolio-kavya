@@ -295,7 +295,7 @@ CONFIG.heroSlides.forEach((s, i) => {
     img.fetchPriority = "high";
     img.classList.add("active");
   } else {
-    img.loading = "lazy";
+    // eager: slides must be ready before their turn in the rotation
     img.decoding = "async";
     img.setAttribute("aria-hidden", "true");
   }
