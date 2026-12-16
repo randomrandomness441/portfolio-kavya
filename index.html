@@ -206,29 +206,52 @@ const CONFIG = {
   compCardFile: "",
 
   // "focus" controls cropping: "50% 20%" keeps the area near the top in view.
-  hero: { src: "images/hero.jpg", focus: "50% 25%" },
+  hero: { src: "images/hero.jpg", focus: "50% 28%" },
 
-  // Order here = order on the page. cat: commercial | ethnic | western | digitals
+  // Order here = order on the page. cat: ethnic | western | digitals
+  // A photo can belong to two categories, e.g. cat: "western,digitals".
   photos: [
-    { src: "images/commercial-1.jpg", cat: "commercial" },
-    { src: "images/ethnic-1.jpg",     cat: "ethnic" },
-    { src: "images/western-1.jpg",    cat: "western" },
-    { src: "images/commercial-2.jpg", cat: "commercial" },
-    { src: "images/western-2.jpg",    cat: "western" },
-    { src: "images/ethnic-2.jpg",     cat: "ethnic" },
-    { src: "images/commercial-3.jpg", cat: "commercial" },
-    { src: "images/ethnic-3.jpg",     cat: "ethnic" },
-    { src: "images/western-3.jpg",    cat: "western" },
-    { src: "images/digitals-1.jpg",   cat: "digitals" },
-    { src: "images/digitals-2.jpg",   cat: "digitals" },
-    { src: "images/digitals-3.jpg",   cat: "digitals" }
+    { src: "images/ethnic-1.jpg",  cat: "ethnic" },
+    { src: "images/ethnic-2.jpg",  cat: "ethnic" },
+    { src: "images/ethnic-3.jpg",  cat: "ethnic" },
+    { src: "images/ethnic-4.jpg",  cat: "ethnic" },
+    { src: "images/ethnic-5.jpg",  cat: "ethnic" },
+    { src: "images/ethnic-6.jpg",  cat: "ethnic" },
+    { src: "images/ethnic-7.jpg",  cat: "ethnic" },
+    { src: "images/ethnic-8.jpg",  cat: "ethnic" },
+    { src: "images/ethnic-9.jpg",  cat: "ethnic" },
+    { src: "images/ethnic-10.jpg", cat: "ethnic" },
+    { src: "images/ethnic-11.jpg", cat: "ethnic" },
+    { src: "images/ethnic-12.jpg", cat: "ethnic" },
+    { src: "images/ethnic-13.jpg", cat: "ethnic" },
+    { src: "images/ethnic-14.jpg", cat: "ethnic" },
+    { src: "images/ethnic-15.jpg", cat: "ethnic" },
+    { src: "images/ethnic-16.jpg", cat: "ethnic" },
+    { src: "images/ethnic-17.jpg", cat: "ethnic" },
+    { src: "images/ethnic-18.jpg", cat: "ethnic" },
+    { src: "images/ethnic-19.jpg", cat: "ethnic" },
+    { src: "images/ethnic-20.jpg", cat: "ethnic" },
+    { src: "images/western-1.jpg",  cat: "western,digitals" },
+    { src: "images/western-2.jpg",  cat: "western" },
+    { src: "images/western-3.jpg",  cat: "western,digitals" },
+    { src: "images/western-4.jpg",  cat: "western,digitals" },
+    { src: "images/western-5.jpg",  cat: "western,digitals" },
+    { src: "images/western-6.jpg",  cat: "western" },
+    { src: "images/western-7.jpg",  cat: "western" },
+    { src: "images/western-8.jpg",  cat: "western" },
+    { src: "images/western-9.jpg",  cat: "western" },
+    { src: "images/western-10.jpg", cat: "western" },
+    { src: "images/western-11.jpg", cat: "western" },
+    { src: "images/western-12.jpg", cat: "western" },
+    { src: "images/western-13.jpg", cat: "western" },
+    { src: "images/western-14.jpg", cat: "western" }
   ],
 
   // Comp card: first photo fills the front, the next four go on the back.
   compCardPhotos: [
-    "images/commercial-1.jpg",
-    "images/ethnic-1.jpg", "images/western-1.jpg",
-    "images/commercial-2.jpg", "images/digitals-1.jpg"
+    "images/ethnic-15.jpg",
+    "images/ethnic-7.jpg", "images/western-9.jpg",
+    "images/western-1.jpg", "images/western-7.jpg"
   ]
 };
 /* ============================================================ */
@@ -294,7 +317,7 @@ const shots = CONFIG.photos.map((p, i) => {
   return el;
 });
 
-const categories = ["all", "commercial", "ethnic", "western", "digitals"];
+const categories = ["all", "ethnic", "western", "digitals"];
 categories.forEach(cat => {
   const b = document.createElement("button");
   b.type = "button";
@@ -303,7 +326,7 @@ categories.forEach(cat => {
   b.setAttribute("aria-pressed", cat === "all");
   b.onclick = () => {
     [...$("filters").children].forEach(x => x.setAttribute("aria-pressed", x === b));
-    shots.forEach(s => s.hidden = cat !== "all" && s.dataset.cat !== cat);
+    shots.forEach(s => s.hidden = cat !== "all" && !s.dataset.cat.split(",").includes(cat));
     const top = $("portfolio").offsetTop - $("header").offsetHeight;
     if (scrollY > top) scrollTo({ top });
   };
@@ -319,7 +342,7 @@ function show(i) {
   const img = set[index].querySelector("img");
   setImage($("lbImg"), CONFIG.photos[shots.indexOf(set[index])].src);
   $("lbImg").alt = img.alt;
-  $("lbCat").textContent = cap(set[index].dataset.cat);
+  $("lbCat").textContent = set[index].dataset.cat.split(",").map(cap).join(" · ");
   $("lbCount").textContent = `${index + 1} / ${set.length}`;
 }
 function openLightbox(el) {
