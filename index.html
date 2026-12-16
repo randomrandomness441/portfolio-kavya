@@ -210,23 +210,36 @@ const CONFIG = {
   // Hero slideshow: plays in order, then loops. The first photo loads instantly.
   // "focus" controls cropping: "50% 24%" keeps the face area in view.
   heroSlides: [
+    { src: "images/western-7.jpg",  focus: "50% 22%" },
     { src: "images/hero.jpg",       focus: "50% 24%" },
-    { src: "images/ethnic-15.jpg",  focus: "50% 28%" },
-    { src: "images/western-12.jpg", focus: "50% 28%" },
-    { src: "images/ethnic-7.jpg",   focus: "50% 35%" },
-    { src: "images/ethnic-1.jpg",   focus: "50% 32%" },
-    { src: "images/ethnic-6.jpg",   focus: "50% 35%" }
+    { src: "images/western-2.jpg",  focus: "50% 40%" },
+    { src: "images/ethnic-9.jpg",   focus: "50% 38%" },
+    { src: "images/western-13.jpg", focus: "50% 25%" },
+    { src: "images/western-10.jpg", focus: "50% 35%" },
+    { src: "images/ethnic-18.jpg",  focus: "50% 30%" },
+    { src: "images/ethnic-19.jpg",  focus: "50% 28%" }
   ],
 
   // Order here = order on the page. cat: ethnic | western | digitals
   // A photo can belong to two categories, e.g. cat: "western,digitals".
   photos: [
-    { src: "images/ethnic-1.jpg",  cat: "ethnic" },
-    { src: "images/ethnic-2.jpg",  cat: "ethnic" },
-    { src: "images/ethnic-3.jpg",  cat: "ethnic" },
-    { src: "images/ethnic-4.jpg",  cat: "ethnic" },
-    { src: "images/ethnic-5.jpg",  cat: "ethnic" },
-    { src: "images/ethnic-6.jpg",  cat: "ethnic" },
+    // western: gold dress set first, then black tank + jeans
+    { src: "images/western-15.jpg", cat: "western" },
+    { src: "images/western-11.jpg", cat: "western" },
+    { src: "images/western-13.jpg", cat: "western" },
+    { src: "images/western-14.jpg", cat: "western" },
+    { src: "images/western-12.jpg", cat: "western" },
+    { src: "images/western-8.jpg",  cat: "western" },
+    { src: "images/western-10.jpg", cat: "western" },
+    { src: "images/western-9.jpg",  cat: "western" },
+    { src: "images/western-1.jpg",  cat: "western,digitals" },
+    { src: "images/western-2.jpg",  cat: "western" },
+    { src: "images/western-3.jpg",  cat: "western,digitals" },
+    { src: "images/western-4.jpg",  cat: "western,digitals" },
+    { src: "images/western-5.jpg",  cat: "western,digitals" },
+    { src: "images/western-6.jpg",  cat: "western" },
+    { src: "images/western-7.jpg",  cat: "western" },
+    // ethnic: black saree, then green/red lehenga
     { src: "images/ethnic-7.jpg",  cat: "ethnic" },
     { src: "images/ethnic-8.jpg",  cat: "ethnic" },
     { src: "images/ethnic-9.jpg",  cat: "ethnic" },
@@ -240,21 +253,7 @@ const CONFIG = {
     { src: "images/ethnic-17.jpg", cat: "ethnic" },
     { src: "images/ethnic-18.jpg", cat: "ethnic" },
     { src: "images/ethnic-19.jpg", cat: "ethnic" },
-    { src: "images/ethnic-20.jpg", cat: "ethnic" },
-    { src: "images/western-1.jpg",  cat: "western,digitals" },
-    { src: "images/western-2.jpg",  cat: "western" },
-    { src: "images/western-3.jpg",  cat: "western,digitals" },
-    { src: "images/western-4.jpg",  cat: "western,digitals" },
-    { src: "images/western-5.jpg",  cat: "western,digitals" },
-    { src: "images/western-6.jpg",  cat: "western" },
-    { src: "images/western-7.jpg",  cat: "western" },
-    { src: "images/western-8.jpg",  cat: "western" },
-    { src: "images/western-9.jpg",  cat: "western" },
-    { src: "images/western-10.jpg", cat: "western" },
-    { src: "images/western-11.jpg", cat: "western" },
-    { src: "images/western-12.jpg", cat: "western" },
-    { src: "images/western-13.jpg", cat: "western" },
-    { src: "images/western-14.jpg", cat: "western" }
+    { src: "images/ethnic-20.jpg", cat: "ethnic" }
   ],
 
   // Comp card: first photo fills the front, the next four go on the back.
@@ -300,6 +299,7 @@ CONFIG.heroSlides.forEach((s, i) => {
     img.setAttribute("aria-hidden", "true");
   }
   img.style.objectPosition = s.focus;
+  img.style.transformOrigin = s.focus; // zoom grows from the face, not the center
   setImage(img, s.src, i === 0);
   heroWrap.append(img);
 });
